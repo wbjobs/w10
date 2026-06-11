@@ -18,6 +18,16 @@ export class AudioPlayer {
   }
   
   start({audioUrl, coverImageUrl, title, artist}, parentEl) {
+    // Limpar jogador anterior para evitar acúmulo de players na tela
+    if (this.#el) {
+      this.#el.remove()
+    }
+    if (this.#audio) {
+      this.#audio.pause()
+      this.#audio.removeEventListener('timeupdate', this.#updateProgress)
+      this.#audio = null
+    }
+
     this.#audioUrl = audioUrl
     this.#coverImageUrl = coverImageUrl
     this.#title = title
