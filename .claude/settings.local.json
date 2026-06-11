@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:swapi.info)",
+      "Bash(curl -s https://swapi.info/api/films)"
+    ]
+  }
+}
